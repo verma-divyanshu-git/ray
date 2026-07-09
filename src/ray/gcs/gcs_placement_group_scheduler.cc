@@ -172,7 +172,7 @@ void GcsPlacementGroupScheduler::ScheduleUnplacedBundles(
 
 void GcsPlacementGroupScheduler::DestroyPlacementGroupBundleResourcesIfExists(
     const PlacementGroupID &placement_group_id) {
-  auto &bundle_locations =
+  const auto &bundle_locations =
       committed_bundle_location_index_.GetBundleLocations(placement_group_id);
   if (bundle_locations.has_value()) {
     // There could be leasing bundles and committed bundles at the same time if placement

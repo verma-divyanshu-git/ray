@@ -366,7 +366,7 @@ void BundleStrictSpreadSchedulingPolicy::ExcludeNodesAlreadyContainingBundles(
       dynamic_cast<const BundleSchedulingContext *>(context);
   if (bundle_scheduling_context &&
       bundle_scheduling_context->bundle_locations_.has_value()) {
-    const std::shared_ptr<BundleLocations> &bundle_locations =
+    const std::shared_ptr<const BundleLocations> &bundle_locations =
         bundle_scheduling_context->bundle_locations_.value();
     if (bundle_locations != nullptr) {
       for (auto &bundle : *bundle_locations) {
